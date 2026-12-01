@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adloop",
-  "version": "1.0.41",
-  "description": "Google Ads MCP server for your AI assistant, with Reddit Ads and Google Analytics. A preview and your approval before every change.",
+  "version": "1.0.42",
+  "description": "Google Ads MCP server for your AI assistant, with Microsoft Advertising, Reddit Ads and Google Analytics. A preview and your approval before every change.",
   "author": {
     "name": "AdLoop",
     "email": "hello@getadloop.com",
@@ -14,6 +14,7 @@
   "keywords": [
     "google-ads",
     "ga4",
+    "microsoft-advertising",
     "reddit-ads",
     "ppc",
     "marketing",
@@ -24,7 +25,7 @@
       "interface": {
         "displayName": "AdLoop Cloud",
         "shortDescription": "Manage Google & Reddit Ads",
-        "longDescription": "AdLoop Cloud is a campaign management and analytics tool for advertisers and agencies. It connects your Google Ads, Reddit Ads and Google Analytics 4 accounts, plus Search Console, Tag Manager and Merchant Center, to your AI assistant. Review campaign performance, find wasted spend in search terms, check whether conversions are tracked correctly, research keywords and plan budgets, and draft campaigns, ads and keywords. Every change starts as a preview: nothing is applied until you approve it, Google validates each change in a test run first, budgets and bid raises are capped, and new campaigns are created paused. Requires an AdLoop Cloud account with Google or Reddit connected.",
+        "longDescription": "AdLoop Cloud is a campaign management and analytics tool for advertisers and agencies. It connects your Google Ads, Microsoft Advertising, Reddit Ads and Google Analytics 4 accounts, plus Search Console, Tag Manager and Merchant Center, to your AI assistant. Review campaign performance, find wasted spend in search terms, check whether conversions are tracked correctly, research keywords and plan budgets, and draft campaigns, ads and keywords. Every change starts as a preview: nothing is applied until you approve it, Google validates each change in a test run first, budgets and bid raises are capped, and new campaigns are created paused. Requires an AdLoop Cloud account with Google, Microsoft or Reddit connected.",
         "developerName": "AdLoop",
         "category": "Productivity",
         "capabilities": [
