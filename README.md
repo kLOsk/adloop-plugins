@@ -1,6 +1,6 @@
 # AdLoop Cloud plugins
 
-Google Ads, Reddit Ads and Google Analytics in your AI assistant, with a preview and your approval before every change.
+Google Ads, Microsoft Advertising, Reddit Ads and Google Analytics in your AI assistant, with a preview and your approval before every change.
 
 This repository packages [AdLoop Cloud](https://getadloop.com) as a plugin for Claude, Cursor, Gemini CLI, and ChatGPT and Codex. Each plugin does two things:
 
