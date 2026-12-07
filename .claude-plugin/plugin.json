@@ -11,7 +11,7 @@
   "repository": "https://github.com/kLOsk/adloop-plugins",
   "license": "MIT",
   "keywords": ["google-ads", "ga4", "microsoft-advertising", "reddit-ads", "ppc", "marketing", "mcp"],
-  "icon": "./assets/adloop-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.getadloop.com",
   "supportUrl": "https://docs.getadloop.com/troubleshooting",
   "privacyPolicyUrl": "https://getadloop.com/privacy",
