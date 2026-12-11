@@ -16,12 +16,6 @@ The plugins contain no executable code and nothing that runs on your machine. Th
 
 The first time your assistant uses AdLoop, it opens a browser window. Sign in to AdLoop Cloud there and approve the connection. Nothing has to be copied or set up by hand.
 
-## Install
-
-### Claude (claude.ai, Cowork, Claude Code)
-
-Once the plugin is listed, add **AdLoop Cloud** from Claude's plugin directory.
-
 ## Safety model
 
 AdLoop enforces these rules on its server, so they apply even to an assistant that ignores its instructions:

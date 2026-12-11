@@ -26,25 +26,24 @@ campaigns that still take language targeting. Search campaigns do not (see
 Marketing Best Practices).
 
 Verified against the `language_constant` resource. Google accepts a wrong
-language ID silently, so confirm anything not listed here with:
-`SELECT language_constant.id, language_constant.code, language_constant.name FROM language_constant`
+language ID silently, so confirm anything not listed here with a `run_gaql` query on that resource.
 
-| ID | Code | Language |
-|----|------|----------|
-| 1000 | en | English |
-| 1001 | de | German |
-| 1002 | fr | French |
-| 1003 | es | Spanish |
-| 1004 | it | Italian |
-| 1005 | ja | Japanese |
-| 1009 | da | Danish |
-| 1010 | nl | Dutch |
-| 1011 | fi | Finnish |
-| 1014 | pt | Portuguese |
-| 1015 | sv | Swedish |
-| 1017 | zh_CN | Chinese (simplified) |
-| 1019 | ar | Arabic |
-| 1021 | cs | Czech |
-| 1030 | pl | Polish |
-| 1031 | ru | Russian |
-| 1037 | tr | Turkish |
+| ID | Language |
+|----|----------|
+| 1000 | English |
+| 1001 | German |
+| 1002 | French |
+| 1003 | Spanish |
+| 1004 | Italian |
+| 1005 | Japanese |
+| 1009 | Danish |
+| 1010 | Dutch |
+| 1011 | Finnish |
+| 1014 | Portuguese |
+| 1015 | Swedish |
+| 1017 | Chinese (simplified) |
+| 1019 | Arabic |
+| 1021 | Czech |
+| 1030 | Polish |
+| 1031 | Russian |
+| 1037 | Turkish |
