@@ -122,3 +122,24 @@ SELECT ad_group.id, ad_group.name, ad_group.status
 FROM ad_group
 WHERE campaign.id = 12345678
 ```
+
+**Locations a campaign targets or excludes** (`negative` true = excluded; the value is `geoTargetConstants/<ID>`):
+```sql
+SELECT campaign_criterion.location.geo_target_constant, campaign_criterion.negative
+FROM campaign_criterion
+WHERE campaign.id = 12345678 AND campaign_criterion.type = 'LOCATION'
+```
+
+**Languages a campaign targets** (the value is `languageConstants/<ID>`):
+```sql
+SELECT campaign_criterion.language.language_constant
+FROM campaign_criterion
+WHERE campaign.id = 12345678 AND campaign_criterion.type = 'LANGUAGE'
+```
+
+**Language IDs by code** (Google accepts a wrong language ID silently, so look it up):
+```sql
+SELECT language_constant.id, language_constant.code, language_constant.name
+FROM language_constant
+WHERE language_constant.code IN ('en', 'de')
+```
