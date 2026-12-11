@@ -7,32 +7,20 @@ This repository packages [AdLoop Cloud](https://getadloop.com) as a plugin for C
 1. **Connects the AdLoop Cloud MCP server** at `https://mcp.getadloop.com/mcp`. It gives your assistant tools for Google Ads, Reddit Ads, Microsoft Advertising, Google Analytics 4, Search Console, Tag Manager and Merchant Center.
 2. **Adds AdLoop's orchestration rules.** These rules tell the assistant which tool to use for which question and which checks to run before a change. They also cover how to read the data, for example why Ads clicks and GA4 sessions differ under cookie consent. The rules ship as a skill for Claude and Codex, as a rule for Cursor and as context for Gemini CLI.
 
-The plugins contain no executable code. No hooks, no local servers, nothing that runs on your machine. The only network connection they make is to `https://mcp.getadloop.com/mcp`.
+The plugins contain no executable code and nothing that runs on your machine. The only network connection they make is to `https://mcp.getadloop.com/mcp`.
 
 ## What you need
 
 - A free AdLoop Cloud account: sign up at [getadloop.com](https://getadloop.com).
 - Your Google account connected in the AdLoop Cloud dashboard. Connecting Reddit Ads and Microsoft Advertising is optional.
 
-The first time your assistant uses AdLoop, it opens a browser window. Sign in to AdLoop Cloud there and approve the connection. You don't paste an API key anywhere.
+The first time your assistant uses AdLoop, it opens a browser window. Sign in to AdLoop Cloud there and approve the connection. Nothing has to be copied or set up by hand.
 
 ## Install
 
 ### Claude (claude.ai, Cowork, Claude Code)
 
 Once the plugin is listed, add **AdLoop Cloud** from Claude's plugin directory.
-
-To try it from source, clone this repository and start Claude Code with its `--plugin-dir` option pointing at the folder.
-
-### Any other MCP client
-
-Add `https://mcp.getadloop.com/mcp` as a custom connector or remote MCP server (Streamable HTTP). The server supports OAuth with dynamic client registration, so most clients only need the URL. For a client without OAuth support, create an API key under **Settings → API keys** in the dashboard and send it as a header:
-
-```
-Authorization: Bearer alc_YOUR_KEY
-```
-
-API keys can also be restricted to read-only access or to selected toolsets. See the [connection guides](https://docs.getadloop.com) for per-client instructions.
 
 ## Safety model
 
