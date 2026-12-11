@@ -39,6 +39,7 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 | `get_campaign_settings` | Every setting that decides how far a Search campaign reaches, one flat record per campaign: networks, location option, campaign-level broad match, bidding and budget, tracking template / URL suffix / custom parameters, and the AI Max state. `widening_settings` and `insights[]` name anything that lets ads reach beyond the chosen keywords and locations. The one call for a recurring "did Google switch something on?" audit | `campaign_id` (optional) |
 | `get_custom_conversion_goals` | Custom conversion goals (named sets of conversion actions) and one campaign's goal config | `campaign_id` (optional) |
 | `run_gaql` | Custom queries not covered by other tools | `query`, `format` (table/json/csv) |
+| `get_gaql_reference` | Before writing a `run_gaql` query: the GAQL Quick Reference (syntax, common resources and fields, date ranges, the rules behind most query errors, ready-made queries), returned by the server. Reads no account | (none) |
 
 **Return format notes:**
 - Ads read tools automatically compute `cost` and `cpa` under `metrics` from `cost_micros` — no manual division needed. `metrics.currency` contains the account's currency code (auto-detected).
