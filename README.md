@@ -9,13 +9,6 @@ This repository packages [AdLoop Cloud](https://getadloop.com) as a plugin for C
 
 The plugins contain no executable code and nothing that runs on your machine. The only network connection they make is to `https://mcp.getadloop.com/mcp`.
 
-## What you need
-
-- A free AdLoop Cloud account: sign up at [getadloop.com](https://getadloop.com).
-- Your Google account connected in the AdLoop Cloud dashboard. Connecting Reddit Ads and Microsoft Advertising is optional.
-
-The first time your assistant uses AdLoop, it opens a browser window. Sign in to AdLoop Cloud there and approve the connection. Nothing has to be copied or set up by hand.
-
 ## Safety model
 
 AdLoop enforces these rules on its server, so they apply even to an assistant that ignores its instructions:
