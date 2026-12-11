@@ -10,7 +10,7 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 2. If results include Performance Max campaigns (`campaign.advertising_channel_type = PERFORMANCE_MAX`), also call `get_pmax_performance` for asset group ad strength and network breakdown — PMax campaigns need different analysis than Search campaigns
 3. If they mention conversions, CPA, or "is it worth it", call `analyze_campaign_conversions` instead — it gives Ads + GA4 data in one call with GDPR-aware cost-per-conversion
 4. If they mention specific keywords or search terms, also call `get_keyword_performance` or `get_search_terms`
-5. Present a summary with the key metrics: spend (`metrics.cost`), clicks, conversions, CPA (`metrics.cpa`), CTR
+5. Present a summary with the key metrics: spend (`cost`), clicks, conversions, CPA (`cpa`), CTR
 6. Highlight anything concerning: zero conversions, high CPA, low quality scores, wasteful search terms, converting campaigns that lose impression share to budget
 7. If performance moved (spend, clicks or conversions up or down sharply), call `get_change_history` for the days before the shift to see who changed budgets, bids, keywords or ads, including auto-applied recommendations. Also check `get_ad_performance` for `DISAPPROVED` or `APPROVED_LIMITED` ads: a disapproval silently stops ads from serving
 8. Compare against best practices (see Marketing Best Practices section)
@@ -28,12 +28,12 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 
 ### When user wants to create an ad
 
-1. Call `get_campaign_performance` to understand existing campaign structure and find the right `campaign.id`
+1. Call `get_campaign_performance` to understand existing campaign structure and find the right campaign ID
 2. **Pre-write checks (CRITICAL):**
    - Is the target campaign's bidding strategy appropriate? MANUAL_CPC campaigns should NOT get more ads before fixing bidding.
    - Does the campaign have any conversions? If it has significant spend and zero conversions, WARN the user that adding ads won't help — conversion tracking and campaign setup need fixing first.
    - What are the quality scores? If all keywords are below 5, improving ad relevance and landing pages matters more than new ads.
-3. Use `run_gaql` to find ad group IDs: `SELECT ad_group.id, ad_group.name FROM ad_group WHERE campaign.id = {campaign_id}`
+3. Use `run_gaql` to find ad group IDs (the query for a campaign's ad groups is in `get_gaql_reference`)
 4. Call `get_tracking_events` to verify conversion tracking exists
 5. If codebase is accessible, read the landing page code to extract value propositions and determine the language. **Verify the final_url page actually exists** — check route definitions or confirm the URL is live. NEVER use a URL you haven't verified.
 6. Call `draft_responsive_search_ad` with at least 8-10 diverse headlines and 3-4 descriptions. Write copy in the correct language — if the landing page is multilingual or the language is unclear, ask the user before writing. Follow the "Ad Copy Character Limits" section — count characters for every headline before generating
@@ -107,7 +107,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 2. **Pre-write checks (CRITICAL):**
    - Check the campaign's bidding strategy — if MANUAL_CPC, only use EXACT or PHRASE match keywords
    - Check if conversion tracking is active (zero conversions + high spend = problem to fix first)
-   - Check existing ad groups via `run_gaql`: `SELECT ad_group.id, ad_group.name FROM ad_group WHERE campaign.id = {campaign_id}` — avoid duplicate ad group names
+   - Check existing ad groups via `run_gaql` (the query for a campaign's ad groups is in `get_gaql_reference`) — avoid duplicate ad group names
 3. Call `draft_ad_group` with `campaign_id`, `ad_group_name`, and optional `keywords`
 4. Present the complete preview to the user
 5. Wait for explicit user approval before calling `confirm_and_apply`
@@ -117,8 +117,8 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 
 1. Call `get_campaign_performance` to identify the campaign and its current settings
 2. Use `run_gaql` to check current targeting:
-   - Geo: `SELECT campaign_criterion.location.geo_target_constant FROM campaign_criterion WHERE campaign.id = {id} AND campaign_criterion.type = 'LOCATION'`
-   - Language: `SELECT campaign_criterion.language.language_constant FROM campaign_criterion WHERE campaign.id = {id} AND campaign_criterion.type = 'LANGUAGE'`
+   - Geo: the query for a campaign's locations in `get_gaql_reference`
+   - Language: the query for a campaign's languages in `get_gaql_reference`
 3. **Pre-write checks:**
    - If changing to MAXIMIZE_CONVERSIONS: good default choice — confirm with the user
    - If changing to MANUAL_CPC: warn about the trade-offs (no automation, requires constant monitoring)
@@ -143,7 +143,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 1. Call `get_search_terms` to see current search term data
 2. Call `get_negative_keywords` to see what's already blocked — avoid duplicates
 3. Identify irrelevant terms that waste budget — group them by theme
-4. Call `get_campaign_performance` to get the right `campaign.id`
+4. Call `get_campaign_performance` to get the right campaign ID
 5. Choose the right write tool:
    - **Direct campaign negatives** (`add_negative_keywords`): faster, campaign-specific, no reuse across campaigns
    - **Append to an existing shared list** (`add_to_negative_keyword_list`): give `shared_set_id` from `get_negative_keyword_lists`. Use this whenever a suitable list already exists — never recreate a list just to add a few more terms.
@@ -234,7 +234,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 
 1. Identify the target scope: usually an ad group, sometimes a campaign. If the user says "in campaign X", target the campaign; if they say "in ad group Y" or "on this ad group", target the ad group. If unclear, ask — demographic exclusions at ad-group level are the more common pattern.
 2. Get the entity ID:
-   - For an ad group: `run_gaql` with `SELECT ad_group.id, ad_group.name FROM ad_group WHERE campaign.id = {campaign_id}` (or filter by name)
+   - For an ad group: `run_gaql` with the query for a campaign's ad groups from `get_gaql_reference` (or filter by name)
    - For a campaign: `get_campaign_performance`
 3. Call `get_demographic_targeting` first to see what's already excluded — avoid creating duplicate exclusions.
 4. **Map the user's request to Google's fixed buckets:**

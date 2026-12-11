@@ -153,7 +153,7 @@ When the user doesn't specify:
 
 ## GAQL Quick Reference
 
-See [references/gaql.md](references/gaql.md). Read it before writing a `run_gaql` query.
+Call `get_gaql_reference` before writing a `run_gaql` query. It returns the syntax, the common resources and fields, ready-made queries and the gotchas.
 
 ## Ad Copy Character Limits
 
