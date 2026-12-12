@@ -90,6 +90,18 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 5. `campaign_priority` matters only when several Shopping campaigns share products: the higher priority serves first
 6. Preview → approval → `confirm_and_apply` (the dry run has Google validate it). The campaign is created PAUSED: enable it with `enable_entity` once the feed is healthy
 
+### When user wants a Performance Max campaign
+
+Performance Max gives Google a goal, a budget and creative material, and Google decides where the ads appear: Search, Shopping, YouTube, Display, Discover, Gmail and Maps, with no keywords and no way to limit it to some of them. Say that plainly before building one. Every step is its own preview and approval:
+
+1. **Does it fit?** It bids for conversions only. Check tracking first (`attribution_check`); with no tracked conversions, fix that (`draft_conversion_tracking_setup`) or build a Search campaign instead. It suits shops with a product feed and accounts with steady conversions; for a small account with few conversions, or when the user needs to see where the budget goes, recommend Search.
+2. Ask for what is missing: countries, languages, daily budget, landing page, and whether there is a Merchant Center feed (`list_merchant_accounts`, then `get_merchant_feed_health`; the account must be linked to Google Ads).
+3. **Images first.** `draft_library_image_assets` (after `upload_images` for files without a public address) and keep the asset IDs. Needed at least: one landscape image (1.91:1), one square image (1:1) and one square logo. The draft checks each image's ratio and size.
+4. **Copy** in the landing page's language, counted before drafting: 3 or more headlines (≤30, aim for 5 or more), a long headline (≤90), 2 or more descriptions (≤90, one of them ≤60) and the business name (≤25).
+5. `draft_pmax_campaign`. Leave `final_url_expansion` and `text_customization` off unless the user wants Google to choose other pages of the site and write its own text. `search_themes` tell it what customers search for. Default bidding is Maximize conversions; Maximize conversion value needs conversion values in the account.
+6. Present the preview with its warnings. The campaign is created PAUSED. After the apply: `get_pmax_assets` for the review status, `draft_asset_group_signals` for an audience signal, `draft_pmax_product_exclusions` for products that must not be advertised, then `enable_entity` once the user has reviewed it.
+7. Performance Max cannot use a shared budget or a portfolio bid strategy.
+
 ### When user wants a Demand Gen campaign
 
 Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Display Network to audiences, with no keywords. Build it in this order; every step is its own preview and approval:
@@ -179,7 +191,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
    - Which products earn and which only spend: `get_shopping_product_performance`. Its `no_conversion_spenders` are the candidates to check (landing page, price, stock) before excluding them; one or two weeks without a conversion can be normal for expensive products
    - Pause an underperforming asset group with `pause_entity(entity_type="asset_group")` rather than removing it
    - Check that final URLs point to relevant, working landing pages
-6. New PMax campaigns cannot be built through AdLoop yet (the campaign, asset group and full asset set have to be created in one request); building them stays a job for Google Ads. Editing existing ones works as above.
+6. A new Performance Max campaign is built with `draft_pmax_campaign` (see the pattern for it). A second asset group for an existing campaign cannot be added through AdLoop yet; that stays a job for Google Ads.
 7. Note: PMax campaigns are partially opaque. `segments.ad_network_type` gives SEARCH, CONTENT, YOUTUBE_SEARCH, YOUTUBE_WATCH, and MIXED — but MIXED is a catch-all for most PMax traffic. Full per-channel transparency is not available via the API.
 
 ### When user asks about Google's recommendations or "what does Google suggest"
