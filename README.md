@@ -20,7 +20,7 @@ The first time your assistant uses AdLoop, it opens a browser window. Sign in to
 
 ### Claude (claude.ai, Cowork, Claude Code)
 
-Once the plugin is listed, add **AdLoop Cloud** from Claude's plugin directory.
+Add **AdLoop Cloud** from Claude's plugin directory.
 
 To try it from source, clone this repository and start Claude Code with its `--plugin-dir` option pointing at the folder.
 
@@ -38,7 +38,7 @@ gemini extensions install https://github.com/kLOsk/adloop-plugins
 
 ### ChatGPT and Codex
 
-Once the plugin is listed, add **AdLoop Cloud** from the plugin directory in ChatGPT or Codex.
+Add **AdLoop Cloud** from the plugin directory in ChatGPT or Codex.
 
 ### Any other MCP client
 
