@@ -230,6 +230,27 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 6. To remove one, use `remove_entity` with the `remove_id` from `get_audience_targeting` (`entity_type` "campaign_criterion" or "ad_group_criterion").
 7. Custom segments, lookalike lists and Demand Gen audiences are created with `draft_custom_segment`, `draft_lookalike_list` and `draft_demand_gen_audience`; remarketing lists come from GA4 audiences (`draft_ga4_audience`). Performance Max takes audiences as asset group signals (`draft_asset_group_signals`).
 
+### When user wants to change bids ("bid more on mobile", "lower bids in Austria", "raise this keyword's bid")
+
+1. Find out who sets the bids. The campaign's bidding strategy decides which lever exists; `get_bid_adjustments` and `get_keyword_bids` both name it.
+   - MANUAL_CPC: keyword bids (`update_keyword_bids`), ad group bids (`update_ad_group`) and every bid adjustment work.
+   - Maximize clicks (TARGET_SPEND): Google sets the bids. The levers are the campaign's max CPC limit (`update_campaign`) and bid adjustments; keyword and ad group bids are ignored.
+   - Smart Bidding (Maximize conversions, Maximize conversion value, Target ROAS) and Target impression share: the only adjustment Google uses is -100% on a device. Steer these with the target or the budget, not with bids.
+   - Target CPA, also Maximize conversions with a target CPA: a device adjustment changes the CPA target on that device, not the bid. Location and schedule adjustments are not used.
+2. Base the change on data: `get_keyword_performance` or `get_campaign_performance` for the keyword or campaign, and for devices and locations a `run_gaql` report segmented by device or location. Do not adjust on a handful of clicks.
+3. Keyword bids: `get_keyword_bids` for the `keyword_id`s and the bids that apply now, then `update_keyword_bids`. A keyword without a bid of its own uses its ad group's; say which one applies before proposing a number.
+4. Adjustments: `get_bid_adjustments`, then `draft_bid_adjustments`. A location must be one of the campaign's targeted locations, and a schedule adjustment needs a schedule window (`add_ad_schedule` first). Adjustments multiply: +20% on a location and -50% on a schedule window give -40% there. Google caps the combined result at +900% and -90%.
+5. -100% on a device stops every ad of the campaign on it: confirm that this is meant; the preview asks for a double confirmation. To keep a place out use `add_negative_locations`; hours without ads are a matter of the schedule itself.
+6. Raises are capped by `max_bid_increase_pct` per change. For more, go in steps and look at the results in between.
+
+### When user wants labels ("label the brand campaigns", "what is tagged Black Friday")
+
+1. `get_labels` first: reuse a label that exists (`draft_label` returns the existing one when the name is taken).
+2. Create it with `draft_label` if needed; a colour and a short description help in the Google Ads interface.
+3. `draft_label_assignment` with the IDs: campaigns and ad groups by ID, ads and keywords as adGroupId~id (`get_keyword_bids` returns keyword IDs in that form). To take a label off some things only, the same tool with `remove=true`.
+4. Labels change nothing about serving. They filter the Google Ads interface and segment reports: `run_gaql` on `campaign_label`, `ad_group_label`, `ad_group_ad_label` or `ad_group_criterion_label`.
+5. Removing a label altogether (`draft_label` with `action="remove"`) takes it off everything and cannot be undone.
+
 ### When user asks to exclude or include demographics ("exclude ages 25-34", "exclude women", "only show to parents")
 
 1. Identify the target scope: usually an ad group, sometimes a campaign. If the user says "in campaign X", target the campaign; if they say "in ad group Y" or "on this ad group", target the ad group. If unclear, ask — demographic exclusions at ad-group level are the more common pattern.
@@ -252,4 +273,4 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 - Excluding many segments within a single dimension drastically reduces reach. The tool will warn when you exclude nearly all values in one dimension.
 - **Excluding UNDETERMINED is almost never what the user wants.** Google cannot classify a large share of users (often 30%+, more under EU consent restrictions); excluding UNDETERMINED blocks all of them, far beyond the named segment. The tool warns — surface that warning prominently and confirm intent before applying.
 - Campaign-level demographic criteria can only be EXCLUSIONS. Positive (narrowing) demographic targeting must go on an ad group — the tool rejects `campaign_id` + `negative=False`.
-- Demographic exclusions are ad-serving filters, not bid modifiers. To raise or lower bids for a demographic, use bid adjustments (not currently exposed as a dedicated tool — use `run_gaql` and the Google Ads UI).
+- Demographic exclusions are ad-serving filters, not bid modifiers. Bid adjustments for a demographic are not exposed as a tool (`draft_bid_adjustments` covers devices, locations and schedule windows); read them with `run_gaql` and change them in the Google Ads UI.

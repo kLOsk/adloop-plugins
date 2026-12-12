@@ -26,6 +26,7 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 - Do not guess field names. When unsure of a name, or when looking for a custom dimension such as `customEvent:plan`, call `list_ga4_dimensions_and_metrics` with a `search` first.
 - Request `keyEvents`, not `conversions`. GA4 renamed the metric; the old name is only an alias.
 - `dimension_filter` ops: `EXACT` (default), `BEGINS_WITH`, `ENDS_WITH`, `CONTAINS`, `FULL_REGEXP`, `PARTIAL_REGEXP`, or `IN_LIST` with `values`. Add `"not": true` to exclude, `"case_sensitive": true` to match case. Example: `[{"field": "sessionDefaultChannelGroup", "op": "EXACT", "value": "Paid Search"}]`.
+- `EMPTY` (no `value`) matches rows where the dimension has no value; `"not": true` gives the rows that have one. Google is replacing the `(not set)` label with an empty value in early 2027: filter with `EMPTY`, not for the text `(not set)` (a filter for that text is widened to cover both). In the rows, an empty dimension value means what `(not set)` meant.
 - `metric_filter` ops: `EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL` (or `=`, `<`, `<=`, `>`, `>=`), or `BETWEEN` with `[from, to]`. Metric filters apply after aggregation, like SQL `HAVING`.
 - Every `order_by` field must also be in `dimensions` or `metrics`.
 - With `compare_start`/`compare_end`, each row carries `dateRange`: `"current"` or `"comparison"`. Compare like with like (same length, same weekdays) and present the change per row.
