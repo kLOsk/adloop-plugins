@@ -124,7 +124,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
    - If changing to MANUAL_CPC: warn about the trade-offs (no automation, requires constant monitoring)
    - If removing geo targets: warn that this broadens targeting and may waste budget. Language criteria on a Search campaign are no longer used by Google (retired late September 2026), so removing them there changes nothing; on campaign types that still take language targeting they narrow who sees the ads, so removing them can widen it
    - Say whether the change shows Google's "Learning" status (up to 7 days, ads keep serving): a new or reactivated bid strategy, campaigns added to or removed from a portfolio strategy, or a significant change of conversion goals does. Budget, target, creative and targeting changes do not (budget, target and targeting changes apply from the next auction; new or edited ads go through policy review before they serve)
-   - **Shared budgets and portfolio strategies:** a budget change on a SHARED budget changes the daily budget of every campaign using it, and a bidding change on a campaign in a portfolio bid strategy takes it out of the portfolio. The preview names the other campaigns and asks for a double confirmation; tell the user plainly before they confirm. If they meant only this campaign, its own budget has to be set up in Google Ads first
+   - **Shared budgets and portfolio strategies:** a budget change on a SHARED budget changes the daily budget of every campaign using it, and a bidding change on a campaign in a portfolio bid strategy takes it out of the portfolio. The preview names the other campaigns and asks for a double confirmation; tell the user plainly before they confirm. If they meant only this campaign, give it a budget of its own first (`draft_shared_budget_assignment` with `remove=true`). To change a portfolio's target for all its campaigns, use `draft_bid_strategy`.
 4. Call `update_campaign` with only the parameters that need to change
 5. Present the preview — clearly show what's changing (old → new)
 6. Wait for explicit user approval before calling `confirm_and_apply`
@@ -242,6 +242,15 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 4. Adjustments: `get_bid_adjustments`, then `draft_bid_adjustments`. A location must be one of the campaign's targeted locations, and a schedule adjustment needs a schedule window (`add_ad_schedule` first). Adjustments multiply: +20% on a location and -50% on a schedule window give -40% there. Google caps the combined result at +900% and -90%.
 5. -100% on a device stops every ad of the campaign on it: confirm that this is meant; the preview asks for a double confirmation. To keep a place out use `add_negative_locations`; hours without ads are a matter of the schedule itself.
 6. Raises are capped by `max_bid_increase_pct` per change. For more, go in steps and look at the results in between.
+
+### When user wants a shared budget or a portfolio bid strategy ("one budget for the brand campaigns", "bid for these three toward one CPA")
+
+1. `get_shared_budgets` / `get_bid_strategies` first: reuse what exists, and see which campaigns are on it.
+2. Say what sharing means before drafting. A shared budget is ONE daily amount for all its campaigns together: Google moves it between them, so a strong campaign can take most of it. A portfolio strategy bids for all its campaigns toward one target, so a campaign with a very different conversion value or cost does not belong in it.
+3. Shared budget: `draft_shared_budget` (create, with `campaign_ids` to move campaigns onto it at once) or `draft_shared_budget_assignment` for an existing one. The preview shows what each campaign had of its own; compare the sum with the shared amount. To give a campaign its own budget again: `draft_shared_budget_assignment` with `remove=true` and `own_daily_budget`.
+4. Portfolio strategy: `draft_bid_strategy` (create), then `draft_bid_strategy_assignment`, or create with `campaign_ids`. Check conversion tracking first for Maximize conversions and Maximize conversion value. Moving a campaign onto another strategy starts Google's learning phase (up to about a week). A campaign with campaign-level broad match cannot go onto Maximize clicks.
+5. Changing the amount of a shared budget or the target of a portfolio reaches every campaign on it: the preview names them and asks for a double confirmation when more than one is affected. Read the names to the user.
+6. Removing is only possible once no campaign uses the budget or strategy. A campaign leaves a portfolio by getting its own strategy through `update_campaign` (`bidding_strategy`).
 
 ### When user wants labels ("label the brand campaigns", "what is tagged Black Friday")
 
