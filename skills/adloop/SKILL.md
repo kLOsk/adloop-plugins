@@ -18,7 +18,7 @@ The tool tables and the step-by-step patterns are in reference files next to thi
 | File | Read it for |
 |---|---|
 | [references/google-ads-tools.md](references/google-ads-tools.md) | Google Ads read, planning and write tools with their parameters and return formats, Merchant Center, offline conversion uploads |
-| [references/google-ads-playbooks.md](references/google-ads-playbooks.md) | How to go about Google Ads work: performance reviews, conversion drops, new campaigns (Search, Shopping, Demand Gen), ads, ad groups, keywords, negative keywords, budgets, bids and bid adjustments, campaign settings, Performance Max, Google's recommendations, audiences, demographics and labels |
+| [references/google-ads-playbooks.md](references/google-ads-playbooks.md) | How to go about Google Ads work: performance reviews, conversion drops, new campaigns (Search, Shopping, Demand Gen), ads, ad groups, keywords, negative keywords, budgets, shared budgets, bids, bid adjustments and portfolio bid strategies, campaign settings, Performance Max, Google's recommendations, audiences, demographics and labels |
 | [references/analytics-tracking.md](references/analytics-tracking.md) | GA4 reports, funnels, attribution and GA4 changes, conversion tracking setup, tracking checks, Tag Manager, Search Console, page speed, and the patterns for tracking, landing page and organic search questions |
 | [references/reddit-ads.md](references/reddit-ads.md) | Reddit Ads read and write tools, and the patterns for Reddit performance, new Reddit campaigns and retargeting |
 | [references/microsoft-ads.md](references/microsoft-ads.md) | Microsoft Advertising tools and the rules that go with them |
