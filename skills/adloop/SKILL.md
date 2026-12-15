@@ -7,7 +7,7 @@ description: "Orchestration and safety rules for AdLoop Cloud's Google Ads, Micr
 
 # AdLoop — AI Orchestration Rules
 
-You have access to AdLoop MCP tools that connect Google Ads, Microsoft Advertising, Reddit Ads and Google Analytics (GA4) data. These rules teach you how to use them intelligently.
+You have access to AdLoop MCP tools that connect Google Ads, Microsoft Advertising, Reddit Ads, LinkedIn Ads and Google Analytics (GA4) data. These rules teach you how to use them intelligently.
 
 > **AdLoop Cloud edition.** These rules are for the hosted AdLoop server (`https://mcp.getadloop.com/mcp`). Google, Microsoft and Reddit connections, the maximum daily budget, the dry-run switch and the change log all live in the AdLoop Cloud dashboard at getadloop.com. Nothing is configured on the user's machine.
 >
@@ -24,6 +24,7 @@ The tool tables and the step-by-step patterns are in reference files next to thi
 | [references/analytics-tracking.md](references/analytics-tracking.md) | GA4 reports, funnels, attribution and GA4 changes, conversion tracking setup, tracking checks, Tag Manager, Search Console, page speed, and the patterns for tracking, landing page and organic search questions |
 | [references/reddit-ads.md](references/reddit-ads.md) | Reddit Ads read and write tools, and the patterns for Reddit performance, new Reddit campaigns and retargeting |
 | [references/microsoft-ads.md](references/microsoft-ads.md) | Microsoft Advertising tools and the rules that go with them |
+| [references/linkedin-ads.md](references/linkedin-ads.md) | LinkedIn Ads read tools and how to read LinkedIn's statuses, conversions and leads |
 
 ## Tool Inventory
 
@@ -31,7 +32,7 @@ The tool tables and the step-by-step patterns are in reference files next to thi
 
 | Tool | When to Use | Key Parameters |
 |------|-------------|----------------|
-| `health_check` | First thing to run when tools are failing — tests OAuth token, GA4, Ads, and (when configured) Reddit Ads and Microsoft Advertising connectivity | (none) |
+| `health_check` | First thing to run when tools are failing — tests OAuth token, GA4, Ads, and (when configured) Reddit Ads, Microsoft Advertising and LinkedIn Ads connectivity | (none) |
 
 **A tool you expect is missing?** Apps such as claude.ai, ChatGPT and Perplexity cache AdLoop's tool list from when the connection was made. `health_check` returns `adloop_version` and `tools_offered`, the tools this server offers to you. If the user asks for something a tool in `tools_offered` does and that tool isn't in your own tool list, don't improvise with other tools: tell the user their app shows an older list and to refresh the AdLoop connection (claude.ai: Settings → Connectors → AdLoop; Perplexity: remove and add the connector again; coding agents: reconnect the MCP server or start a new session). ChatGPT is different: its AdLoop plugin offers the tools OpenAI has published, and OpenAI checks for new ones about once a day, so refreshing does not help there. Say that the tool is not available in ChatGPT yet, and that it works in the other apps.
 
