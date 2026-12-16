@@ -1,11 +1,12 @@
 # AdLoop Cloud plugins
 
-Google Ads, Microsoft Advertising, Reddit Ads and Google Analytics in your AI assistant, with a preview and your approval before every change.
+Google Ads, Microsoft Advertising, Reddit Ads, LinkedIn Ads and Google Analytics in your AI assistant, with a preview and your approval before every change.
 
-This repository packages [AdLoop Cloud](https://getadloop.com) as a plugin for Claude, Cursor, Gemini CLI, and ChatGPT and Codex. Each plugin does two things:
+This repository packages [AdLoop Cloud](https://getadloop.com) as a plugin for Claude, Cursor, Gemini CLI, and ChatGPT and Codex. Each plugin does three things:
 
-1. **Connects the AdLoop Cloud MCP server** at `https://mcp.getadloop.com/mcp`. It gives your assistant tools for Google Ads, Reddit Ads, Microsoft Advertising, Google Analytics 4, Search Console, Tag Manager and Merchant Center.
+1. **Connects the AdLoop Cloud MCP server** at `https://mcp.getadloop.com/mcp`. It gives your assistant tools for Google Ads, Reddit Ads, Microsoft Advertising, LinkedIn Ads, Google Analytics 4, Search Console, Tag Manager and Merchant Center.
 2. **Adds AdLoop's orchestration rules.** These rules tell the assistant which tool to use for which question and which checks to run before a change. They also cover how to read the data, for example why Ads clicks and GA4 sessions differ under cookie consent. The rules ship as a skill for Claude and Codex, as a rule for Cursor and as context for Gemini CLI.
+3. **Adds slash commands** for common tasks: a performance review (`analyze-performance`), an optimization checklist for one campaign (`optimize-campaign`), a tracking diagnosis (`diagnose-tracking`), a new Search campaign (`create-campaign`), a responsive search ad (`create-ad`) and a budget plan from Keyword Planner (`budget-plan`). In Claude they appear as `/adloop:analyze-performance` and so on; Cursor and Gemini CLI list them too. ChatGPT and Codex use the skill instead.
 
 The plugins contain no executable code. No hooks, no local servers, nothing that runs on your machine. The only network connection they make is to `https://mcp.getadloop.com/mcp`.
 
@@ -70,11 +71,12 @@ Every change, including test runs, is recorded in the change log in your dashboa
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension manifest and context file |
 | `plugin.json`, `mcp.json` | [Agent Plugins](https://agent-plugins.org) manifest and MCP server, used by ChatGPT and Codex |
 | `skills/adloop/` | The orchestration rules as a skill (Claude, ChatGPT, Codex) |
+| `commands/` | Slash commands: `.md` for Claude and Cursor, `.toml` for Gemini CLI |
 | `assets/` | Icon |
 
 ### Keeping the rules in sync
 
-The skill, the Cursor rule and `GEMINI.md` are generated from AdLoop's canonical rules file (`.cursor/rules/adloop.mdc` in [kLOsk/adloop](https://github.com/kLOsk/adloop)), rewritten for AdLoop Cloud. The generator and a manifest check live in that repository under `scripts/plugins/`, so this repository ships no code of its own: only manifests, the skill and assets.
+The skill, the Cursor rule and `GEMINI.md` are generated from AdLoop's canonical rules file (`.cursor/rules/adloop.mdc` in [kLOsk/adloop](https://github.com/kLOsk/adloop)), rewritten for AdLoop Cloud. The commands come from the same repository's slash commands (`src/adloop/rules/commands`). The generator and a manifest check live in that repository under `scripts/plugins/`, so this repository ships no code of its own: only manifests, the skill and assets.
 
 Claude's plugin directory follows the `claude` branch. It holds the Claude plugin alone and is built from `main` by `scripts/plugins/build_claude_branch.py` in that repository; don't commit to it by hand.
 

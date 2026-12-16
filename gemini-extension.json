@@ -1,7 +1,7 @@
 {
   "name": "adloop",
-  "version": "1.0.54",
-  "description": "Google Ads MCP server for your AI assistant, with Microsoft Advertising, Reddit Ads and Google Analytics. A preview and your approval before every change.",
+  "version": "1.0.55",
+  "description": "Google Ads MCP server for your AI assistant, with Microsoft Advertising, Reddit Ads, LinkedIn Ads and Google Analytics. A preview and your approval before every change.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "adloop": {
