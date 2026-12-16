@@ -6,7 +6,7 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 
 ### LinkedIn Ads Tools (read-only)
 
-LinkedIn Ads through the Marketing API. Toolset `linkedin_ads`; the workspace connects LinkedIn in the AdLoop Cloud dashboard (Settings → LinkedIn Ads; agencies pick the ad account per client), signed in as the LinkedIn member who has a role on the ad accounts. The hierarchy is ad account → campaign group → campaign (budget, bid, targeting) → creative (the ad, usually a promoted post). Every tool takes `ad_account_id` (the account selected in the dashboard is the default). Money is returned in the account currency. There are no LinkedIn write tools yet: changes are made in Campaign Manager.
+LinkedIn Ads through the Marketing API. Toolset `linkedin_ads`; the workspace connects LinkedIn in the AdLoop Cloud dashboard (Settings → LinkedIn Ads; agencies pick the ad account per client), signed in as the LinkedIn member who has a role on the ad accounts. The hierarchy is ad account → campaign group → campaign (budget, bid, targeting) → creative (the ad, usually a promoted post). Every tool takes `ad_account_id` (the account selected in the dashboard is the default). Money is returned in the account currency. There are no LinkedIn write tools on AdLoop Cloud yet: changes are made in Campaign Manager.
 
 | Tool | When to Use | Key Parameters |
 |------|-------------|----------------|
