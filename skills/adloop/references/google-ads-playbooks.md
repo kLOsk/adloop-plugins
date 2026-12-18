@@ -90,6 +90,23 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 5. `campaign_priority` matters only when several Shopping campaigns share products: the higher priority serves first
 6. Preview → approval → `confirm_and_apply` (the dry run has Google validate it). The campaign is created PAUSED: enable it with `enable_entity` once the feed is healthy
 
+### When user wants to bid by brand, product type or label in Shopping ("bid more on Acme", "exclude the clearance products")
+
+1. `get_shopping_product_groups` for the ad group's current split, bids and 30-day figures; `get_shopping_product_performance` for item-level results. Base the bids on CPA or ROAS per group, not on clicks.
+2. Product group bids only work under MANUAL_CPC. Under Maximize clicks or Target ROAS Google sets the bids; there only exclusions change what serves, and the draft refuses bid changes.
+3. `draft_shopping_product_groups` with the COMPLETE split: every group the user wants on one dimension, plus `everything_else_bid` or `everything_else_excluded`. Values left out go back into "everything else". Values must match the feed exactly (check with `get_merchant_product_issues` or the feed). Staying on the same dimension keeps the groups' history; switching dimension rebuilds the tree and the new groups start without history, so say so.
+4. Raises are capped by `max_bid_increase_pct` against the bid those products get now. Trees split on more than one level are shown but edited in Google Ads.
+5. Performance Max is different: products there are filtered per asset group (`draft_pmax_product_exclusions`, `draft_asset_group` with a product filter), not bid on.
+
+### When user wants to test a change ("would a higher target CPA work?", "test Maximize clicks against manual")
+
+1. A test beats before-and-after: an experiment splits the same auctions between the campaign as it is and a copy with one change. `get_experiments` first: a campaign takes part in one experiment at a time.
+2. AdLoop tests bidding changes on Search and Display campaigns: another strategy, or another target CPA, target ROAS or CPC ceiling (`draft_experiment`). Other tests (ad variations, landing pages, Performance Max) are set up in Google Ads.
+3. 50/50 gives the clearest result fastest. Plan four weeks or more: Smart Bidding needs a learning period, and conversion lag delays the numbers. Both arms share the campaign's budget.
+4. Present the preview, then apply; applying creates, sets up and schedules the experiment, and removes it again if a step fails. A Google dry run can only check the experiment itself, because the arms build on it.
+5. Read results with `get_experiments`: compare CPA or ROAS and conversion rate over the whole run. Under 30 conversions per arm the difference is usually noise; Google's experiment report in the Google Ads interface shows statistical significance.
+6. Then `draft_end_experiment`: `end` keeps the base campaign as it was, `promote` copies the treatment's bidding onto it (double confirmation). Promote only on a clear result.
+
 ### When user wants a Performance Max campaign
 
 Performance Max gives Google a goal, a budget and creative material, and Google decides where the ads appear: Search, Shopping, YouTube, Display, Discover, Gmail and Maps, with no keywords and no way to limit it to some of them. Say that plainly before building one. Every step is its own preview and approval:
@@ -191,7 +208,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
    - Which products earn and which only spend: `get_shopping_product_performance`. Its `no_conversion_spenders` are the candidates to check (landing page, price, stock) before excluding them; one or two weeks without a conversion can be normal for expensive products
    - Pause an underperforming asset group with `pause_entity(entity_type="asset_group")` rather than removing it
    - Check that final URLs point to relevant, working landing pages
-6. A new Performance Max campaign is built with `draft_pmax_campaign` (see the pattern for it). A second asset group for an existing campaign cannot be added through AdLoop yet; that stays a job for Google Ads.
+6. A new Performance Max campaign is built with `draft_pmax_campaign` (see the pattern for it). A further asset group for an existing campaign (another product line, audience or landing page) is `draft_asset_group`: it needs the same minimum assets as the first, is created PAUSED, and in a retail campaign takes a product filter (`product_filter_dimension` + `product_filter_values`) so each asset group owns its products; products two asset groups advertise go to whichever Google picks. It shares the campaign budget, so a campaign with little budget or few conversions gains little from a second one
 7. Note: PMax campaigns are partially opaque. `segments.ad_network_type` gives SEARCH, CONTENT, YOUTUBE_SEARCH, YOUTUBE_WATCH, and MIXED — but MIXED is a catch-all for most PMax traffic. Full per-channel transparency is not available via the API.
 
 ### When user asks about Google's recommendations or "what does Google suggest"
