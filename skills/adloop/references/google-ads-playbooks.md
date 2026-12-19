@@ -98,6 +98,14 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 4. Raises are capped by `max_bid_increase_pct` against the bid those products get now. Trees split on more than one level are shown but edited in Google Ads.
 5. Performance Max is different: products there are filtered per asset group (`draft_pmax_product_exclusions`, `draft_asset_group` with a product filter), not bid on.
 
+### When conversion tracking broke, or a sale or launch is coming ("tracking was down on Monday", "Black Friday starts Friday")
+
+1. Both only matter for campaigns on Smart Bidding (target CPA, target ROAS, Maximize conversions, Maximize conversion value). Check the strategies (`get_campaign_settings`) first; manual CPC and Maximize clicks ignore them.
+2. **Tracking broke (data exclusion):** find the exact period first. `attribution_check` or a `run_ga4_report` by date shows the days conversions dropped to zero or near it; `get_change_history` and `list_gtm_versions` often show the cause. Exclude only those days (at most 14 per exclusion) with `draft_data_exclusion`, for the campaigns whose conversions were affected (or `scope="account"` when all were). Fix the tracking first; an exclusion only keeps Smart Bidding from learning from the gap. Exclusions are for wrong data, not for a bad week.
+3. **A short event ahead (seasonality adjustment):** only for events of one to seven days (at most 14) with a clearly different conversion rate: a sale, a promotion, a launch. Not for Christmas season or a weekly pattern; Smart Bidding learns those itself. Base `conversion_rate_change_pct` on the last comparable event (`get_campaign_performance` for those dates), not on a guess, and stay conservative: overestimating makes Smart Bidding overspend for the whole period. Present the preview's period in the account time zone it names.
+4. Check `get_smart_bidding_events` first: overlapping entries combine. Remove an adjustment with `action="remove"` if the event is cancelled.
+5. After the period, compare spend and conversions with the days before; a seasonality adjustment that was far off is worth noting for next time.
+
 ### When user wants to test a change ("would a higher target CPA work?", "test Maximize clicks against manual")
 
 1. A test beats before-and-after: an experiment splits the same auctions between the campaign as it is and a copy with one change. `get_experiments` first: a campaign takes part in one experiment at a time.
