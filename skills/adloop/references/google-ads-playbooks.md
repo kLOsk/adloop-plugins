@@ -106,14 +106,21 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
 4. Check `get_smart_bidding_events` first: overlapping entries combine. Remove an adjustment with `action="remove"` if the event is cancelled.
 5. After the period, compare spend and conversions with the days before; a seasonality adjustment that was far off is worth noting for next time.
 
-### When user wants to test a change ("would a higher target CPA work?", "test Maximize clicks against manual")
+### When some conversions are worth more than others ("customers from Austria spend more", "mobile leads rarely close", "returning buyers are worth double")
+
+1. Value rules only change bids in campaigns on target ROAS, Maximize conversion value or Performance Max. Elsewhere they only change the reported conversion values. Check with `get_conversion_value_rules` (`value_bidding_campaigns`) and say so when none qualify.
+2. Base the factor on data, not a feeling: revenue or close rate by segment (`run_ga4_report` with country or device and purchase revenue, the CRM's close rates). A rule that inflates values makes the bidding chase the wrong traffic. Prefer `multiply_by` (a factor) over `add_value`.
+3. Account-wide (`scope="account"`) reaches every campaign without rules of its own; a campaign with its own rules ignores the account's. Google keeps every rule of a set to the same one or two condition types (location, device, audience), and checks them in order: the first match wins.
+4. Values change from now on; past conversions keep theirs. After two to four weeks compare ROAS and conversion value per segment; pause a rule (`action="pause"`) rather than remove it when unsure.
+
+### When user wants to test a change ("would a higher target CPA work?", "test Maximize clicks against manual", "should we try AI Max?")
 
 1. A test beats before-and-after: an experiment splits the same auctions between the campaign as it is and a copy with one change. `get_experiments` first: a campaign takes part in one experiment at a time.
-2. AdLoop tests bidding changes on Search and Display campaigns: another strategy, or another target CPA, target ROAS or CPC ceiling (`draft_experiment`). Other tests (ad variations, landing pages, Performance Max) are set up in Google Ads.
+2. AdLoop tests bidding changes on Search and Display campaigns: another strategy, or another target CPA, target ROAS or CPC ceiling (`draft_experiment`). It also tests AI Max and broad match inside one Search campaign (`draft_feature_experiment`): Google splits that campaign's traffic 50/50 and turns the feature on for one half, with no copy of the campaign. Both need Smart Bidding (the draft refuses otherwise, and suggests testing the bidding first). For AI Max, say what text customization and final URL expansion do before the user picks them; final URL expansion stays off unless asked for. Other tests (ad variations, landing pages, Performance Max) are set up in Google Ads.
 3. 50/50 gives the clearest result fastest. Plan four weeks or more: Smart Bidding needs a learning period, and conversion lag delays the numbers. Both arms share the campaign's budget.
-4. Present the preview, then apply; applying creates, sets up and schedules the experiment, and removes it again if a step fails. A Google dry run can only check the experiment itself, because the arms build on it.
-5. Read results with `get_experiments`: compare CPA or ROAS and conversion rate over the whole run. Under 30 conversions per arm the difference is usually noise; Google's experiment report in the Google Ads interface shows statistical significance.
-6. Then `draft_end_experiment`: `end` keeps the base campaign as it was, `promote` copies the treatment's bidding onto it (double confirmation). Promote only on a clear result.
+4. Present the preview, then apply. A bidding experiment is created, set up and scheduled in steps and removed again if a step fails; a Google dry run can only check the experiment itself, because the arms build on it. An AI Max or broad match experiment is one request, which the dry run checks whole.
+5. Read results with `get_experiments`: compare CPA or ROAS and conversion rate over the whole run. Under 30 conversions per arm the difference is usually noise. `significance` carries Google's p-values per metric: below 0.05 the difference is unlikely to be chance. During an AI Max or broad match test, check the test half's search terms weekly (`get_search_terms`) and add negatives where they waste money.
+6. Then `draft_end_experiment`: `end` keeps the base campaign as it was, `promote` copies the treatment's bidding onto it, or turns AI Max or broad match on for all its traffic (double confirmation). Promote only on a clear result.
 
 ### When user wants a Performance Max campaign
 
