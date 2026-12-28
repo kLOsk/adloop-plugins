@@ -209,6 +209,13 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
    - Use `draft_keywords` to add them to an existing ad group
    - Use `draft_campaign` to build a new campaign around them
 
+### When user wants a keyword to lead to its own page ("send this keyword to the pricing page")
+
+1. `get_keyword_bids` for the ad group or campaign returns the `keyword_id`s, whatever the bidding strategy; a keyword with a page of its own shows it as `final_url`.
+2. Check that the page exists and answers what the keyword asks for, then `update_keyword_urls`. New keywords take `final_url` in `draft_keywords`.
+3. The ad's text stays the same for every keyword of the ad group. When the new page is about something else than the ads, propose an ad group of its own with a matching ad instead.
+4. `landing_page_analysis` counts clicks on such keywords for the keyword's page (`keywords_pointing_here`), not for the ad's.
+
 ### When user asks about Performance Max or PMax campaigns
 
 1. Call `get_pmax_performance` for campaign-level metrics with network breakdown and asset group ad strength
