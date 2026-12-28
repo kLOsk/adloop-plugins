@@ -180,7 +180,7 @@ These tools call both APIs internally and return unified results with computed `
 
 ### When user asks about landing page performance
 
-1. Call `landing_page_analysis` — it combines ad final URLs with GA4 page data in one call
+1. Call `landing_page_analysis` — it combines the final URLs of ads and keywords with GA4 page data in one call
 2. Review the `insights[]` for pages with traffic but zero conversions, high bounce rates, or orphaned URLs
 3. If the codebase is accessible, read the flagged landing pages to identify UX or content issues
 4. Present the results sorted by paid sessions, highlighting problem pages
