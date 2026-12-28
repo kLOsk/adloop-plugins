@@ -70,7 +70,7 @@ Part of the AdLoop skill. The write workflow and the safety rules in SKILL.md ap
    - **Language**: do not ask for language targets for a Search campaign. Google retired manual language targeting there in late September 2026; Search ads match on the language of the ads and landing page plus the user's language preferences. Confirm which language the ads and landing page are in instead.
    - Does the account have conversion tracking working? Call `attribution_check` — if zero conversions across the board, WARN that new campaigns won't help until tracking is fixed.
    - Is the proposed budget reasonable? Must be ≤ the workspace's `max_daily_budget`, and ideally ≥ 5x target CPA (AdLoop's rule of thumb, not a Google requirement; Google's low-traffic troubleshooting guide suggests 2 to 3 times the target CPA).
-4. Call `draft_campaign` with campaign name, daily budget, bidding strategy, `geo_target_ids`, ad group name, and optional keywords
+4. Call `draft_campaign` with campaign name, daily budget, bidding strategy, `geo_target_ids` (or `radius_targets` for a local business), ad group name, and optional keywords
 5. Review the preview and any `warnings` (budget sufficiency, MANUAL_CPC warning, BROAD match rejection)
 6. Present the complete preview to the user — emphasize the campaign will be created as PAUSED, and confirm the geo targets are correct
 7. After campaign creation, remind the user to:
@@ -161,7 +161,7 @@ Demand Gen serves image and video ads on YouTube, Discover, Gmail and the Displa
 
 1. Call `get_campaign_performance` to identify the campaign and its current settings
 2. Use `run_gaql` to check current targeting:
-   - Geo: `SELECT campaign_criterion.location.geo_target_constant FROM campaign_criterion WHERE campaign.id = {id} AND campaign_criterion.type = 'LOCATION'`
+   - Geo: `get_campaign_settings` with the campaign ID (`locations` and `radius_targets`)
    - Language: `SELECT campaign_criterion.language.language_constant FROM campaign_criterion WHERE campaign.id = {id} AND campaign_criterion.type = 'LANGUAGE'`
 3. **Pre-write checks:**
    - If changing to MAXIMIZE_CONVERSIONS: good default choice — confirm with the user
