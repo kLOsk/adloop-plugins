@@ -179,3 +179,4 @@ Conversions that happen offline (a sales call, a lead that turned into a deal) g
 | `enable_entity` | Propose enabling paused entity | `entity_type` (incl. `asset_group`), `entity_id` |
 | `remove_entity` | Propose REMOVING an entity (irreversible) | `entity_type` (incl. "asset_group", "negative_keyword", "shared_criterion", "ad_group_criterion", "campaign_criterion", "campaign_asset", "ad_group_asset", "asset", "customer_asset"), `entity_id` |
 | `confirm_and_apply` | Execute a previously previewed change | `plan_id` from a draft tool, `dry_run` (default true) |
+| `discard_change` | Discard a previewed change so that nobody can apply it any more. Changes nothing in an ad account | `plan_id` from a draft tool |
